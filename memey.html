@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMK Banjar Asri | Company Profile</title>
+<style>
+:root{
+  --navy:#102b46;--gold:#f0a928;--ink:#203044;--cream:#f7f5ef;
+  --white:#fff;--muted:#667386;--shadow:0 14px 35px rgba(16,43,70,.12)
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.7;background:#fff}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+header{position:sticky;top:0;z-index:99;background:rgba(16,43,70,.97);backdrop-filter:blur(12px);padding:13px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 4px 20px #0002}
+.logo{font-size:20px;font-weight:800;color:#fff;white-space:nowrap;letter-spacing:.5px}
+.logo span{color:var(--gold)}
+nav ul{display:flex;align-items:center;gap:17px;list-style:none}
+nav a{font-size:12px;font-weight:700;color:#fff;transition:.25s}
+nav a:hover{color:var(--gold)}
+.menu-toggle{display:none;color:#fff;font-size:27px;cursor:pointer}
+section{padding:88px 7%;scroll-margin-top:72px}
+.section-title{text-align:center;color:var(--navy);font-size:clamp(27px,4vw,38px);line-height:1.2;margin-bottom:12px}
+.section-subtitle{text-align:center;color:var(--muted);max-width:680px;margin:0 auto 42px}
+.section-title:after{content:"";display:block;width:64px;height:4px;border-radius:8px;background:var(--gold);margin:14px auto 0}
+.hero{min-height:88vh;display:grid;place-items:center;text-align:center;color:#fff;padding:80px 7%;
+ background:linear-gradient(110deg,rgba(9,28,48,.88),rgba(16,43,70,.48)),url("images/foto-bersama.jpg") center/cover no-repeat}
+.hero-content{max-width:850px}
+.eyebrow{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:7px 17px;font-size:12px;letter-spacing:2px;margin-bottom:20px}
+.hero h1{font-size:clamp(36px,6vw,66px);line-height:1.12;margin-bottom:20px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:clamp(15px,2vw,19px);max-width:700px;margin:0 auto 30px;color:#f1f4f8}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:12px 25px;border-radius:30px;font-weight:800;transition:.25s}
+.btn:hover{background:#fff;transform:translateY(-3px)}
+.btn-outline{border:1px solid #fff;color:#fff;background:transparent;margin-left:8px}
+.about{background:linear-gradient(#f7f5efed,#f7f5efed),url("images/foto-bersama.jpg") center/cover fixed}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;max-width:1150px;margin:auto}
+.about-photo{height:390px;object-fit:cover;width:100%;border-radius:22px;box-shadow:var(--shadow)}
+.about-text h3{font-size:27px;color:var(--navy);margin-bottom:14px}
+.tag{display:inline-block;color:#8b5b08;background:#fff0ca;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:13px}
+.people{background:linear-gradient(#ffffffed,#ffffffed),url("images/foto-bersama.jpg") center/cover}
+.org-chart{max-width:850px;margin:0 auto;text-align:center}
+.org-level{display:flex;justify-content:center;position:relative}
+.org-node{width:245px;background:#fff;border:1px solid #e8edf2;border-radius:18px;padding:20px 16px;box-shadow:var(--shadow);position:relative;z-index:1;transition:.3s}
+.org-node:hover{transform:translateY(-5px)}
+.org-node img{width:142px;height:142px;border-radius:50%;object-fit:cover;object-position:top;margin:0 auto 13px;border:5px solid #fff;outline:3px solid var(--gold)}
+.org-node h3{font-size:16px;color:var(--navy);line-height:1.4;margin-bottom:5px}
+.org-node p{font-size:13px;color:var(--muted)}
+.org-top{padding-bottom:42px}
+.org-top:after,.org-middle:after{content:"";position:absolute;width:2px;height:42px;background:var(--gold);bottom:0;left:50%}
+.org-middle{padding-bottom:42px}
+.org-branches{display:grid;grid-template-columns:1fr 1fr;gap:34px;max-width:570px;margin:0 auto;position:relative;padding-top:28px}
+.org-branches:before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--gold)}
+.org-branch{position:relative;display:flex;justify-content:center}
+.org-branch:before{content:"";position:absolute;top:-28px;left:50%;height:28px;width:2px;background:var(--gold)}
+.org-branch .org-node{width:100%;max-width:245px}
+.org-note{margin-top:25px;color:var(--muted);font-size:13px}
+.vision{background:linear-gradient(120deg,rgba(16,43,70,.94),rgba(16,43,70,.85)),url("images/foto-bersama.jpg") center/cover;color:#fff}
+.vision .section-title{color:#fff}.vision .section-subtitle{color:#e0e8f0}
+.vision-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;max-width:1100px;margin:auto}
+.vision-box,.mission-box{padding:30px;border-radius:18px;background:#ffffff12;border:1px solid #ffffff30}
+.vision-box h3,.mission-box h3{color:var(--gold);font-size:23px;margin-bottom:12px}
+.mission-box ol{padding-left:20px}.mission-box li{margin-bottom:9px}
+.programs{background:linear-gradient(#f7f5efed,#f7f5efed),url("images/foto-bersama.jpg") center/cover}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1150px;margin:auto}
+.info-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:.3s}
+.info-card:hover{transform:translateY(-6px)}
+.info-card img{width:100%;height:220px;object-fit:cover}
+.info-content{padding:23px}
+.info-content h3{color:var(--navy);font-size:19px;margin-bottom:8px}
+.activity{background:linear-gradient(#ffffffed,#ffffffed),url("images/foto-bersama.jpg") center/cover}
+.video-wrap{max-width:900px;margin:auto;background:#fff;padding:14px;border-radius:20px;box-shadow:var(--shadow)}
+.video-wrap video{width:100%;max-height:520px;background:#111;border-radius:13px;display:block}
+.video-note{text-align:center;color:var(--muted);margin-top:14px;font-size:14px}
+.achievements{background:linear-gradient(120deg,rgba(16,43,70,.92),rgba(16,43,70,.82)),url("images/foto-bersama.jpg") center/cover}
+.achievements .section-title{color:#fff}.achievements .section-subtitle{color:#e0e8f0}
+.achievements .info-content{text-align:center}
+.character{background:linear-gradient(#f7f5efed,#f7f5efed),url("images/foto-bersama.jpg") center/cover}
+.character .card-grid{grid-template-columns:repeat(2,1fr)}
+.facilities{background:linear-gradient(#ffffffed,#ffffffed),url("images/foto-bersama.jpg") center/cover}
+.facility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1100px;margin:auto}
+.facility{background:#fff;border:1px solid #e9edf1;border-radius:15px;padding:25px;text-align:center;box-shadow:var(--shadow)}
+.facility .symbol{font-size:30px;margin-bottom:8px}.facility h3{color:var(--navy);font-size:17px}
+.gallery{background:linear-gradient(#f7f5efed,#f7f5efed),url("images/foto-bersama.jpg") center/cover}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1150px;margin:auto}
+.gallery-grid img{width:100%;height:210px;object-fit:cover;border-radius:13px;transition:.3s}
+.gallery-grid img:hover{transform:scale(1.035)}
+.contact{background:linear-gradient(120deg,rgba(16,43,70,.95),rgba(16,43,70,.88)),url("images/foto-bersama.jpg") center/cover;color:#fff}
+.contact .section-title{color:#fff}.contact .section-subtitle{color:#e0e8f0}
+.contact-box{max-width:760px;margin:auto;padding:30px;background:#ffffff12;border:1px solid #ffffff35;border-radius:18px}
+.contact-box p{margin:10px 0}.contact-box strong{color:var(--gold)}
+footer{background:#091d30;color:#dce4ec;text-align:center;padding:25px 6%;font-size:13px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:1050px){nav ul{gap:10px}nav a{font-size:11px}.org-node{width:220px}.org-node img{width:125px;height:125px}.org-branches{gap:18px}}
+@media(max-width:850px){
+ .menu-toggle{display:block}
+ nav ul{display:none;position:absolute;top:62px;left:0;width:100%;background:var(--navy);padding:18px 6%;flex-direction:column;align-items:flex-start;max-height:75vh;overflow:auto}
+ nav ul.open{display:flex}nav a{font-size:14px}
+ .about-wrap,.vision-grid{grid-template-columns:1fr}
+ .card-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ section{padding:65px 6%}.people-grid,.card-grid,.character .card-grid,.facility-grid{grid-template-columns:1fr}
+ .gallery-grid{grid-template-columns:1fr 1fr}.gallery-grid img{height:155px}
+ .org-node{padding:16px 10px}.org-node img{width:105px;height:105px}.org-node h3{font-size:14px}.org-branches{gap:12px;max-width:100%}.org-branch .org-node{max-width:none}.about-photo{height:260px}
+ .btn-outline{margin:10px 0 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#beranda">SMK <span>BANJAR ASRI</span></a>
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="#beranda">Beranda</a></li><li><a href="#profil">Profil</a></li>
+      <li><a href="#struktur">Struktur</a></li><li><a href="#visi-misi">Visi Misi</a></li>
+      <li><a href="#jurusan">Jurusan</a></li><li><a href="#kegiatan">Kegiatan</a></li>
+      <li><a href="#prestasi">Prestasi</a></li><li><a href="#karakter">Karakter</a></li>
+      <li><a href="#fasilitas">Fasilitas</a></li><li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+  <div class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</div>
+</header>
+
+<section class="hero" id="beranda">
+ <div class="hero-content">
+  <div class="eyebrow">COMPANY PROFILE · SMK</div>
+  <h1>SELAMAT DATANG DI <span>SMK BANJAR ASRI</span></h1>
+  <p>Mewujudkan generasi yang BAROKAH, kompeten, kreatif, berkarakter, dan siap menghadapi masa depan.</p>
+  <a class="btn" href="#profil">Jelajahi Sekolah</a>
+  <a class="btn btn-outline" href="#kegiatan">Lihat Kegiatan</a>
+ </div>
+</section>
+
+<section class="about reveal" id="profil">
+ <h2 class="section-title">Tentang Sekolah</h2>
+ <p class="section-subtitle">Mengenal lebih dekat SMK Banjar Asri Cimaung.</p>
+ <div class="about-wrap">
+  <img class="about-photo" src="https://file.data.kemendikdasmen.go.id/sekolahkita/20/2025/20254602-13.jpg" alt="Foto lingkungan SMK Banjar Asri">
+  <div class="about-text">
+   <span class="tag">YAYASAN TRI KARYA PEMBANGUNAN</span>
+   <h3>SMK Banjar Asri Cimaung</h3>
+   <p>SMK Banjar Asri merupakan sekolah menengah kejuruan yang berada di Kecamatan Cimaung, Kabupaten Bandung, Jawa Barat.</p>
+   <p>Melalui pembelajaran berbasis kompetensi, sekolah berupaya mengembangkan keterampilan, pengetahuan, kedisiplinan, kreativitas, dan sikap profesional peserta didik.</p>
+   <p>SMK Banjar Asri memiliki tiga program keahlian, yaitu Teknik Komputer dan Jaringan (TKJ), Teknik Kendaraan Ringan (TKR), dan Teknik Audio Video (TAV).</p>
+  </div>
+ </div>
+</section>
+
+<section class="people reveal" id="struktur">
+ <h2 class="section-title">Struktur Pimpinan & Organisasi</h2>
+ <p class="section-subtitle"></p>
+ <div class="org-chart">
+  <div class="org-level org-top">
+   <article class="org-node">
+    <img src="d:/5k/SMK/image/WhatsApp Image 2026-12-06 at 10.42.55 AM.jpeg" alt="Foto wajah Kepala Sekolah">
+    <h3>Hendri Purnama, S. Pd. I</h3><p>Kepala Sekolah</p>
+   </article>
+  </div>
+  <div class="org-level org-middle">
+   <article class="org-node">
+    <img src="d:/5k/SMK/image/WhatsApp Image 2026-12-06 at 10.47.15 AM.jpeg" alt="Foto wajah Ketua OSIS">
+    <h3>Tarisa Puspita Maharani</h3><p>Ketua OSIS</p>
+   </article>
+  </div>
+  <div class="org-branches">
+   <div class="org-branch">
+    <article class="org-node">
+     <img src="d:/5k/SMK/image/WhatsApp Image 2026-12-06 at 10.43.40 AM.jpeg" alt="Foto wajah Wakil Ketua OSIS 1">
+     <h3>Rifqi Khairul Azzam</h3><p>Wakil Ketua OSIS 1</p>
+    </article>
+   </div>
+   <div class="org-branch">
+    <article class="org-node">
+     <img src="d:/5k/SMK/image/WhatsApp Image 2026-12-06 at 10.43.16 AM.jpeg" alt="Foto wajah Wakil Ketua OSIS 2">
+     <h3>Salsabila Tarida</h3><p>Wakil Ketua OSIS 2</p>
+    </article>
+   </div>
+  </div>
+ </div>
+ <p class="org-note"></p>
+</section>
+
+<section class="vision reveal" id="visi-misi">
+ <h2 class="section-title">Visi & Misi</h2>
+ <p class="section-subtitle">Landasan dalam membentuk peserta didik yang unggul dan berkarakter.</p>
+ <div class="vision-grid">
+  <div class="vision-box"><h3>Visi</h3><p>Terwujudnya SMK Banjar Asri yang <b>BAROKAH</b> (Bahagia, Religius, Optimis, Kreatif, Aktif, dan Handal).</p></div>
+  <div class="mission-box"><h3>Misi</h3><ol>
+   <li>Meningkatkan keimanan dan ketakwaan kepada Tuhan Yang Maha Esa.</li>
+   <li>Menyelenggarakan pendidikan yang berkualitas dan berkarakter.</li>
+   <li>Mengembangkan keterampilan peserta didik sesuai kompetensi keahlian.</li>
+   <li>Membentuk peserta didik yang disiplin, kreatif, dan bertanggung jawab.</li>
+   <li>Mempersiapkan lulusan agar mampu bersaing di dunia kerja.</li>
+  </ol></div>
+ </div>
+</section>
+
+<section class="programs reveal" id="jurusan">
+ <h2 class="section-title">Program Keahlian</h2>
+ <p class="section-subtitle">Belajar, berlatih, dan mengembangkan keterampilan sesuai bidang keahlian.</p>
+ <div class="card-grid">
+  <article class="info-card"><img src="d:\5k\SMK\image\TKJ.jpeg" alt="Praktik Teknik Komputer dan Jaringan"><div class="info-content"><h3>Teknik Komputer dan Jaringan (TKJ)</h3><p>Mempelajari komputer, jaringan, konfigurasi perangkat jaringan, sistem operasi, dan teknologi informasi.</p></div></article>
+  <article class="info-card"><img src="d:\5k\SMK\image\TKR.jpeg" alt="Praktik Teknik Kendaraan Ringan"><div class="info-content"><h3>Teknik Kendaraan Ringan (TKR)</h3><p>Mempelajari perawatan, perbaikan, dan sistem kerja kendaraan ringan.</p></div></article>
+  <article class="info-card"><img src="d:\5k\SMK\image\TAV.jpeg" alt="Praktik Teknik Audio Video"><div class="info-content"><h3>Teknik Audio Video (TAV)</h3><p>Mempelajari elektronika, perangkat audio video, serta perakitan dan perbaikan perangkat elektronik.</p></div></article>
+ </div>
+</section>
+
+<section class="activity reveal" id="kegiatan">
+ <h2 class="section-title">Video Kegiatan Sekolah</h2>
+ <p class="section-subtitle">Dokumentasi aktivitas, pembelajaran, dan kebersamaan warga sekolah.</p>
+ <div class="video-wrap">
+  <video controls preload="metadata" poster="images/poster-video.jpg">
+   <source src="d:\5k\SMK\image\WhatsApp Video 2026-12-06 at 9.49.35 AM.mp4" type="video/mp4">
+   Browser kamu belum mendukung pemutaran video.
+  </video>
+ </div>
+</section>
+
+<section class="achievements reveal" id="prestasi">
+ <h2 class="section-title">Siswa Berprestasi</h2>
+ <p class="section-subtitle">Apresiasi untuk semangat, usaha, dan pencapaian peserta didik.</p>
+ <div class="card-grid">
+  <article class="info-card"><img src="https://zysijvixttoharonjfdc.supabase.co/storage/v1/object/public/foto-prestasi/prestasi/1779413823978_foto.jpg" alt="Dokumentasi prestasi siswa satu"><div class="info-content"><h3>Tim Sepakbola SMK BA</h3><p>Juara 3 SSC CUP MAJALAYA 2025</p></div></article>
+  <article class="info-card"><img src="d:\5k\SMK\image\1779413443353_foto.jpg" alt="Dokumentasi prestasi siswa dua"><div class="info-content"><h3>Tarisa Puspita</h3><p>Juara 2 Counting Mathematics Cocomatch 2026 FMIPA UNIBBA</p></div></article>
+  <article class="info-card"><img src="d:\5k\SMK\image\WhatsApp Image 2026-12-06 at 9.49.15 AM.jpeg" alt="Dokumentasi prestasi siswa tiga"><div class="info-content"><h3>Safara Irawan</h3><p>Juara 1 Krikago Seleksi Krikago Pengcab POKI</p></div></article>
+ </div>
+</section>
+
+<section class="character reveal" id="karakter">
+ <h2 class="section-title">Pendidikan Karakter</h2>
+ <p class="section-subtitle">Membangun kebiasaan baik melalui kegiatan positif di lingkungan sekolah.</p>
+ <div class="card-grid">
+  <article class="info-card"><img src="d:\5k\SMK\image\WhatsApp Image 2026-12-06 at 9.49.36 AM.jpeg" alt="Kegiatan Halaqah Al-Qur'an"><div class="info-content"><h3>Halaqah Al-Qur'an</h3><p>Kegiatan untuk meningkatkan keimanan melalui membaca dan mempelajari Al-Qur'an.</p></div></article>
+  <article class="info-card"><img src="c:\Users\User\AppData\Local\Temp\Rar$DR85.528\WhatsApp Image 2026-12-06 at 10.38.26 AM (1).jpeg" alt="Kegiatan doa pagi"><div class="info-content"><h3>Doa dan Pembiasaan Pagi</h3><p>Membentuk sikap disiplin, tanggung jawab, dan kebiasaan positif sebelum belajar.</p></div></article>
+  <article class="info-card"><img src="d:\5k\SMK\image\WhatsApp Image 2026-12-06 at 10.38.26 AM.jpeg" alt="Kegiatan upacara bendera"><div class="info-content"><h3>Upacara Bendera</h3><p>Menumbuhkan nasionalisme, kedisiplinan, dan cinta tanah air.</p></div></article>
+  <article class="info-card"><img src="d:\5k\SMK\image\WhatsApp Image 2026-12-06 at 10.42.56 AM.jpeg" alt="c:\Users\User\AppData\Local\Temp\Rar$DR98.528\WhatsApp Image 2026-12-06 at 10.42.56 AM.jpeg"><div class="info-content"><h3>Literasi</h3><p>Meningkatkan Minat Baca Siswa/Siswi.</p></div></article>
+ </div>
+</section>
+
+<section class="facilities reveal" id="fasilitas">
+ <h2 class="section-title">Fasilitas Sekolah</h2>
+ <p class="section-subtitle">Sarana pendukung proses belajar dan praktik peserta didik.</p>
+ <div class="facility-grid">
+  <div class="facility"><div class="symbol">💻</div><h3>Laboratorium Komputer</h3><p>Praktik komputer dan jaringan.</p></div>
+  <div class="facility"><div class="symbol">🔧</div><h3>Bengkel Praktik</h3><p>Praktik perawatan kendaraan.</p></div>
+  <div class="facility"><div class="symbol">🔊</div><h3>Ruang Praktik TAV</h3><p>Praktik elektronika dan audio video.</p></div>
+  <div class="facility"><div class="symbol">📚</div><h3>Ruang Kelas</h3><p>Tempat kegiatan belajar mengajar.</p></div>
+  <div class="facility"><div class="symbol">🕌</div><h3>Tempat Ibadah</h3><p>Sarana kegiatan keagamaan.</p></div>
+  <div class="facility"><div class="symbol">⚽</div><h3>Area Kegiatan</h3><p>Ruang untuk aktivitas siswa.</p></div>
+ </div>
+</section>
+
+<section class="gallery reveal" id="galeri">
+ <h2 class="section-title">Galeri Sekolah</h2>
+ <p class="section-subtitle">Potret kegiatan dan kebersamaan keluarga besar SMK Banjar Asri.</p>
+ <div class="gallery-grid">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4NNuiSBf3xmgV8_UQepOnmef6P4owMG5XV7HxMSC0WQ&s=10" alt="Galeri sekolah 1"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcLLwOO3ggVLqEq9t0QlC028O2F76Kr71owf_KFk5bgQ&s=10" alt="Galeri sekolah 2">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLUEf8i45gms-ndH8ddolFs5NXN8BzKtbxTzIHcBDXcA&s=10" alt="Galeri sekolah 3"><img src="d:\5k\SMK\image\images (2).jpe" alt="Galeri sekolah 4">
+  <img src="d:\5k\SMK\image\images.jpe" alt="Galeri sekolah 5"><img src="d:\5k\SMK\image\images (1).jpe" alt="Galeri sekolah 6">
+  <img src="d:\5k\SMK\image\sekolah.jpeg" alt="Foto bersama warga sekolah"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaNg9iTSCQH_d_chZiWdsEVlQUdxVAZ1SYYJIlc1-dzA&s=10" alt="Lingkungan sekolah">
+ </div>
+</section>
+
+<section class="contact reveal" id="kontak">
+ <h2 class="section-title">Hubungi Kami</h2>
+ <p class="section-subtitle">Informasi dan pertanyaan mengenai SMK Banjar Asri.</p>
+ <div class="contact-box">
+  <p><strong>Nama Sekolah:</strong> SMK Banjar Asri</p>
+  <p><strong>Yayasan:</strong> Yayasan Tri Karya Pembangunan</p>
+  <p><strong>Alamat:</strong> Kecamatan Cimaung, Kabupaten Bandung, Jawa Barat</p>
+  <p><strong>Program Keahlian:</strong> TKJ, TKR, dan TAV</p>
+  <p><strong>Email:</strong> @smkbanjarasri</p>
+ </div>
+</section>
+
+<footer><p>© 2026 <b>SMK Banjar Asri</b> · Company Profile</p><p>BAROKAH — Bahagia, Religius, Optimis, Kreatif, Aktif, dan Handal.</p></footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById('nav-menu').classList.toggle('open');
+}
+document.querySelectorAll('#nav-menu a').forEach(link=>{
+ link.addEventListener('click',()=>document.getElementById('nav-menu').classList.remove('open'));
+});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(section=>observer.observe(section));
+</script>
+</body>
+</html>
